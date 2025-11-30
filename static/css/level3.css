@@ -1,0 +1,120 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1d2a44, #050914 60%);
+    color: #f1f5f9;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    padding: 36px 24px 60px;
+}
+
+.panel {
+    background: rgba(15, 23, 42, 0.82);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(14px);
+}
+
+.game-panel {
+    flex: 1 1 640px;
+    max-width: 720px;
+}
+
+.camera-panel {
+    flex: 1 1 320px;
+    max-width: 360px;
+    text-align: center;
+}
+
+canvas {
+    border-radius: 16px;
+}
+
+#level4-game {
+    width: 100%;
+    height: auto;
+    border: 3px solid rgba(94, 234, 212, 0.45);
+    background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 34%, #e0f2fe 100%);
+    box-shadow: inset 0 0 25px rgba(14, 165, 233, 0.3);
+}
+
+#level4-processed {
+    border: 2px dashed rgba(148, 163, 184, 0.7);
+    background: rgba(8, 15, 32, 0.8);
+    margin-top: 14px;
+}
+
+#level4-status {
+    margin-top: 18px;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+#level4-camera-status {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    color: #cbd5f5;
+}
+
+.actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    color: #0f172a;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+#level4-next-btn {
+    background: linear-gradient(135deg, #22d3ee, #14b8a6);
+    color: #e0f2fe;
+    opacity: 0.6;
+}
+
+#level4-reset-btn {
+    background: #fb7185;
+    color: #fff;
+}
+
+#level4-next-btn:disabled {
+    cursor: not-allowed;
+}
+
+#level4-next-btn:not(:disabled) {
+    opacity: 1;
+}
+
+video {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .game-panel,
+    .camera-panel {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    #level4-game {
+        height: auto;
+    }
+}

@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 4: Kelimeyi Çizdir</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/level4.css') }}">
+</head>
+<body>
+    {% set level4_words = allowed_words | default([], true) %}
+    <div class="container">
+        <h1>Level 4: Kelimeyi Çizdir</h1>
+        <p class="intro">Bu level'de gizli kelimeni belirle ve çizim ipuçlarınla yapay zekanın tahmin etmesini sağla.</p>
+        <div class="supported-words">
+            <strong>Desteklenen kelimeler:</strong>
+            <span>
+                {% if level4_words %}
+                    {{ ', '.join(level4_words) }}
+                {% else %}
+                    (Henüz tanımlı değil)
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="word-setup">
+            <input id="target-word" type="text" placeholder="Örneğin: ağaç, güneş, deniz, top" maxlength="30">
+            <button id="start-level3">Görevi Başlat</button>
+        </div>
+
+        <div class="canvas-section">
+            <div class="canvas-wrapper">
+                <canvas id="level3-canvas" width="400" height="400"></canvas>
+                <div id="canvas-blocker" class="canvas-blocker">Kelimeyi girip görevi başlat.</div>
+            </div>
+
+            <div class="prediction-panel">
+                <h3>Yapay Zeka Tahminleri</h3>
+                <ul id="prediction-list">
+                    <li>Henüz çizim yok.</li>
+                </ul>
+            </div>
+        </div>
+
+        <p id="level3-status" class="status-text">Önce gizli kelimeyi yaz.</p>
+
+        <div>
+            <p class="palette-label">Çizim Renkleri</p>
+            <div class="color-palette">
+                <button class="color-btn" data-color="#1f2933" style="background-color:#1f2933" aria-label="Lacivert"></button>
+                <button class="color-btn" data-color="#ef4444" style="background-color:#ef4444" aria-label="Kırmızı"></button>
+                <button class="color-btn" data-color="#22c55e" style="background-color:#22c55e" aria-label="Yeşil"></button>
+                <button class="color-btn" data-color="#3b82f6" style="background-color:#3b82f6" aria-label="Mavi"></button>
+                <button class="color-btn" data-color="#fbbf24" style="background-color:#fbbf24" aria-label="Sarı"></button>
+                <button class="color-btn" data-color="#a855f7" style="background-color:#a855f7" aria-label="Mor"></button>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button id="clear-level3" class="action" disabled>Tuvali Temizle</button>
+            <button id="refresh-level3" class="action" disabled>Tahmini Yenile</button>
+            <button id="next-level-btn" class="action" disabled>Bitir</button>
+            <button class="secondary" onclick="window.location.href='/'">Ana Sayfa</button>
+        </div>
+    </div>
+
+    <script type="application/json" id="level4-words-data">{{ level4_words | tojson | safe }}</script>
+    <script>
+        (function() {
+            try {
+                const payload = document.getElementById('level4-words-data');
+                window.LEVEL4_ALLOWED_WORDS = payload ? JSON.parse(payload.textContent || '[]') : [];
+            } catch (error) {
+                console.error('Level 4 kelime listesi okunamadı:', error);
+                window.LEVEL4_ALLOWED_WORDS = [];
+            }
+        })();
+    </script>
+    <script src="static/level4.js"></script>
+</body>
+</html>

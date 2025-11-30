@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3: El Platformu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/level3.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <section class="panel game-panel">
+            <h1>Level 3: El Platformunu Kullan</h1>
+            <p>W / A / D ile karakteri hareket ettir. Kamerada elini karakterin altına getir, platform gibi kullan ve onu bayrağın olduğu üst seviyeye taşı.</p>
+            <canvas id="level4-game" width="640" height="420"></canvas>
+            <p id="level4-status">Platforma ulaşmak için karakteri kontrol et.</p>
+            <div class="actions">
+                <button id="level4-reset-btn">Sıfırla</button>
+                <button id="level4-next-btn" disabled>Level 4'e Geç</button>
+                <button onclick="window.location.href='/'">Ana Sayfa</button>
+            </div>
+        </section>
+
+        <section class="panel camera-panel">
+            <h2>El Takibi</h2>
+            <p>Ekrandaki el göstergesini karakterin altına hizala.</p>
+            <video id="webcam-l4" autoplay muted playsinline></video>
+            <canvas id="level4-processed" width="320" height="240"></canvas>
+            <p id="level4-camera-status">Kamera erişimi bekleniyor...</p>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="static/level3.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 5: Göz Kırp ve Zıpla</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/level5.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <section class="panel game-panel">
+            <h1>Level 5: Göz Kırparak Zıpla</h1>
+            <p>Bu bölümde karakteri A / D tuşları ile hareket ettir ve yalnızca göz kırparak zıpla. Zeminde iki tehlikeli boşluk var; doğru zamanda zıplamazsan düşer ve seviye baştan başlar.</p>
+            <canvas id="level5-game" width="680" height="420"></canvas>
+            <p id="level5-status">Göz kırpma algılanınca kahraman zıplayacak. Hazır ol!</p>
+            <p id="level5-blink-info">Kamera hazır değil.</p>
+            <div class="actions">
+                <button id="level5-reset-btn">Sıfırla</button>
+                <button id="level5-next-btn" disabled>Leveli Bitir</button>
+                <button onclick="window.location.href='/'">Ana Sayfa</button>
+            </div>
+        </section>
+
+        <section class="panel camera-panel">
+            <h2>Kamera & Göz Takibi</h2>
+            <p>Kameraya bak, göz kırp ve kahramanın zıpladığını izle.</p>
+            <video id="webcam-l5" autoplay muted playsinline></video>
+            <canvas id="level5-processed" width="320" height="240"></canvas>
+            <p id="level5-camera-status">Kamera erişimi bekleniyor...</p>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="static/level5.js"></script>
+</body>
+</html>

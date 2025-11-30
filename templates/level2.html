@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Oyun Level 2: Çizim Sanatı</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/level2.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎨 Level 2: Ağaç Çizimi</h1>
+        <p>Ağaç çizimi yapın. %70 benzerliğe ulaşınca Level 3'e geçiş yapın.</p>
+
+        <div class="color-selector">
+            <button id="red-btn" class="color-button selected" data-color="#ff6b6b"></button>
+            <button id="blue-btn" class="color-button" data-color="#3b82f6"></button>
+            <button id="green-btn" class="color-button" data-color="#22c55e"></button>
+        </div>
+
+        <canvas id="drawing-canvas" width="400" height="400"></canvas>
+
+        <div id="similarity-display">Benzerlik: %0</div>
+
+        <button id="clear-btn" class="action-button">Tuvali Temizle</button>
+        <button id="level3-btn" class="action-button" disabled>Level 3'e Geç</button>
+        
+    </div>
+
+    <script src="static/level2.js"></script>
+
+</body>
+</html>

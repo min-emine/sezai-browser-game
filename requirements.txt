@@ -1,0 +1,7 @@
+flask
+Flask-SocketIO
+opencv-python
+numpy
+mediapipe 
+Pillow
+datasets

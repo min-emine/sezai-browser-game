@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Oyun Level 1: El Salla!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/level1.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>👋 Level 1: El Salla!</h1>
+        <p>Kameraya görünün ve el sallama hareketi yaparak level atlayın.</p>
+        
+        <video id="webcam" autoplay muted></video>
+        <canvas id="display-canvas" width="320" height="240"></canvas>
+
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div class="status-box" id="status">Bağlanıyor...</div>
+
+        <div id="next-level-area">
+            <button id="next-level-button" disabled>Level 2'ye Geç</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="static/script.js"></script>
+</body>
+</html>
